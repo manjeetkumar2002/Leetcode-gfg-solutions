@@ -1,27 +1,38 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-         int n = height.size();
-    vector<int> leftMax(n),rightMax(n);
-    leftMax[0] = 0;
-    for(int i=1;i<height.size();i++){
-        leftMax[i] = max(height[i-1],leftMax[i-1]);
-    }
-
-    rightMax[n-1] = 0;
-    for(int i=n-2;i>=0;i--){
-        rightMax[i] = max(height[i+1],rightMax[i+1]);
-    }
-
-    // calculate the water
+      // find the max value index (maxBuilding)
+    int n = height.size();
+    int index = 0;
+    int maxHeight = height[0];
     int water = 0;
     for(int i=0;i<n;i++){
-        int minHeight = min(leftMax[i],rightMax[i]);
-        if(minHeight-height[i]>0){
-            water+=minHeight-height[i];
+        if(height[i]>maxHeight){
+            maxHeight = height[i];
+            index = i;
         }
     }
 
+    // calculate water for left portion 
+    int leftMax = 0;
+    for(int i=0;i<index;i++){
+        if(leftMax>height[i]){
+            water+= leftMax- height[i];
+        }
+        else{
+            leftMax = height[i];
+        }
+    }
+    // calculate water for right portion 
+    int rightMax = 0;
+    for(int i=n-1;i>index;i--){
+        if(rightMax>height[i]){
+            water+= rightMax- height[i];
+        }
+        else{
+            rightMax = height[i];
+        }
+    }
     return water;
     }
 };
