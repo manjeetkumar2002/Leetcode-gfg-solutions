@@ -5,26 +5,26 @@ class Solution {
         if(k>arr.size()) return -1;
         int ans = 1;
         sort(arr.begin(),arr.end());
-        // check for every minimum distance
-        // it is possible to place the cows
-        // if not break from the loop other check next min distance because
-        // we want to find the max distance value
-        for(int i=1;i<=INT_MAX;i++){
+        int start = 1;
+        int end = arr[arr.size()-1] - arr[0];
+        while(start<=end){
+            int mid = start + (end - start)/2;
             // firt cow is always place at first position
             int count = 1;
             int pos = arr[0];
             // place the remaining cows
             for(int j=1;j<arr.size();j++){
-                if(pos+i<=arr[j]){
+                if(pos+mid<=arr[j]){
                     count++;
                     pos = arr[j];
                 }
             }
             if(count<k){
-                break;
+                end = mid-1;
             }
             else{
-                ans = i;
+                ans = mid;
+                start = mid + 1;
             }
             
         }
