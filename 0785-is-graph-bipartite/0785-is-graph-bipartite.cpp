@@ -22,7 +22,7 @@ public:
                     if (color[adjList[node][j]] == -1)
                     {
                         q.push(adjList[node][j]);
-                        color[adjList[node][j]] = (color[node]+1)%2;
+                        color[adjList[node][j]] = !color[node];
                     }
                     // if color is assign
                     else if (color[adjList[node][j]] == color[node])
