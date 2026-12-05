@@ -1,40 +1,37 @@
 class Solution {
 public:
-    bool isBipartite(vector<vector<int>>& adjList) {
-        queue<int> q;
-        int v = adjList.size();
-    vector<int> color(v, -1);
+// using dfs 
 
-    for (int i = 0; i < v; i++)
-    {
-       
-        if (color[i] == -1)
-        {    q.push(i);
-        color[i] = 0;
-            while (!q.empty())
+bool isBip(int node, vector<vector<int>>& adjList,vector<int>&color){
+
+    // explore the neighbour and check their colors
+    for (int  j = 0; j < adjList[node].size(); j++)
+    {   // color is not assign
+        if(color[adjList[node][j]]==-1){
+            color[adjList[node][j]] = (color[node]+1)%2;
+            if(!isBip(adjList[node][j],adjList,color)){
+                return 0;
+            }
+        }
+        // color is assigned
+        else{
+            if (color[adjList[node][j]] == color[node])
             {
-                int node = q.front();
-                q.pop();
-
-                // check the conditions of the neighbours
-                for (int j = 0; j < adjList[node].size(); j++)
-                {   // if color not assigned
-                    if (color[adjList[node][j]] == -1)
-                    {
-                        q.push(adjList[node][j]);
-                        color[adjList[node][j]] = !color[node];
-                    }
-                    // if color is assign
-                    else if (color[adjList[node][j]] == color[node])
-                    {
-                        return 0;
-                    }
-                }
+                return 0;
             }
         }
     }
+    return 1;   
+}
+    bool isBipartite(vector<vector<int>>& adjList) {
+       vector<int>color(adjList.size(),-1);
 
-    return 1;
+       for(int i=0;i<adjList.size();i++){
+        if(color[i]==-1){
+            if(!isBip(i,adjList,color)) return 0;
+        }
+       }
+       return 1;
     }
 };
 
